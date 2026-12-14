@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_17",
+  "package": "com.orbit.custom.hitcolor.mixin",
+  "client": [
+    "MinecraftTickMixin",
+    "LivingRendererMixin",
+    "EntityModelMixin"
+  ],
+  "refmap": "orbit-hitcolor-refmap.json"
+}

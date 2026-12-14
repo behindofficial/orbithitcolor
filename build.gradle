@@ -1,0 +1,62 @@
+plugins {
+    id 'java'
+    id 'net.fabricmc.fabric-loom-remap' version "${project.loom_version}"
+}
+
+version = project.version
+group = project.group
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenLocal()
+    maven {
+        name = 'Polyfrost'
+        url = 'https://repo.polyfrost.org/releases'
+    }
+    maven {
+        name = 'Google'
+        url = 'https://maven.google.com'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 1.20.4 Fabric port: Mojang mappings instead of 1.8.9 Ploceus/Feather (see PORTING.md)
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+    // Sibling ../oneconfig and ../polycompose builds (publishToMavenLocal first)
+    compileOnly "org.polyfrost.oneconfig:config:${project.oneconfig_version}"
+    compileOnly "org.polyfrost.oneconfig:config-impl:${project.oneconfig_version}"
+    compileOnly "org.polyfrost.oneconfig:ui:${project.oneconfig_version}"
+    compileOnly "org.polyfrost.oneconfig:utils:${project.oneconfig_version}"
+    compileOnly "org.polyfrost:polycompose-core:${project.polycompose_version}"
+}
+
+loom {
+    mixin {
+        defaultRefmapName = 'orbit-hitcolor-refmap.json'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+    options.compilerArgs.add('-Xlint:-options')
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand version: project.version
+    }
+}

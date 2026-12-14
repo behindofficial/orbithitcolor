@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "orbit_hitcolor",
+  "version": "${version}",
+  "name": "Orbit HitColor",
+  "description": "Tint the entity under the crosshair with a configurable color and opacity. Optionally players only, and optionally including worn armor.",
+  "authors": ["Orbit Client"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.orbit.custom.hitcolor.HitColorMod"]
+  },
+  "mixins": ["orbit-hitcolor.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.20.4",
+    "oneconfig": ">=1.11.3",
+    "java": ">=17"
+  }
+}
