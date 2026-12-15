@@ -1,7 +1,7 @@
 # Orbit HitColor 1.20.4 Fabric port (+ "With Armor" feature)
 
 This copy of Orbit HitColor (upstream 1.0.0 for 1.8.9/Ornithe) is ported to
-**Minecraft 1.20.4 on Fabric** (Java 17), in `../` alongside the other ports.
+**Minecraft 1.20.4 on Fabric** (Java 21), in `../` alongside the other ports.
 Build `../polycompose` and `../oneconfig` first (publishToMavenLocal), then this.
 
 The port was written source-only: **nothing was built** (no Gradle run).
@@ -38,21 +38,22 @@ each draw, mirroring the 1.8.9 GL state handling).
   `keybind.test(keys, mouse, mods)` contract is unchanged (GLFW key codes;
   mods bitmask 1=Shift, 2=Ctrl, 4=Alt, 8=Meta — verified against the sibling
   OneConfig 1.11.3 sources).
-- **Build:** Ploceus/Feather → Loom **1.7.4** + official Mojang mappings,
-  Gradle wrapper pinned to **8.10.2** (Loom 1.7 doesn't run on Gradle 9),
-  Loader **0.16.10**, **Java 17** (`JAVA_17` mixin level, refmap renamed to
-  `orbit-hitcolor-refmap.json`). OneConfig modules and polycompose-core pinned
-  to the sibling builds (`1.11.3` / `3.1.7`) via Maven Local. Mod version
-  bumped to **1.1.0** for the new feature.
-- **`fabric.mod.json`:** `minecraft: 1.20.4`, `oneconfig >= 1.11.3`, `java >= 17`.
+- **Build:** Ploceus/Feather → Loom **1.14.5** + official Mojang mappings,
+  Gradle wrapper **9.9.3** (Loom 1.14.5 needs plugin api-version 9.2+; the
+  original Loom 1.7.4 + Gradle 8.10.2 pairing no longer resolves its plugin
+  marker), Loader **0.16.10**, **Java 21** (OneConfig's `design-ui` is Java 21
+  bytecode; refmap renamed to `orbit-hitcolor-refmap.json`). The Groovy DSL
+  build cannot run its daemon on JDK 25 (old Gradle/Groovy), so CI publishes the
+  siblings on JDK 25 and switches to JDK 21 for this build. OneConfig modules
+  and polycompose-core pinned to the sibling builds (`1.11.3` / `3.1.7`) via
+  Maven Local. Mod version bumped to **1.1.0** for the new feature.
+- **`fabric.mod.json`:** `minecraft: 1.20.4`, `oneconfig >= 1.11.3`, `java >= 21`.
 
 ## First-build checklist
 
 1. Publish `../polycompose` (:1.20.4-fabric:publishToMavenLocal), then
    `../oneconfig` (:minecraft:1.20.4-fabric:publishToMavenLocal).
-2. `./gradlew build` (JDK 21 to run Gradle; the mod targets Java 17).
-   Confirm Loom `1.7.4` + Gradle `8.10.2` resolve (bump if Maven says no —
-   keep the Loom/Gradle pair era-consistent).
+2. `./gradlew build` (JDK 21 to run Gradle; the mod targets Java 21).
 3. In-game check: aim at a player/zombie in armor — tint covers the body only
    by default; flip **With Armor** on in the OneConfig screen and confirm the
    armor pieces take the same color/opacity; combine with **Players Only** to
