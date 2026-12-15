@@ -1,6 +1,7 @@
 plugins {
     id 'java'
-    id 'net.fabricmc.fabric-loom-remap' version "${project.loom_version}"
+    // literal version: GString interpolation is not allowed in the plugins block
+    id 'net.fabricmc.fabric-loom-remap' version '1.7.4'
 }
 
 version = project.version
