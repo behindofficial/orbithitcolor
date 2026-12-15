@@ -1,7 +1,9 @@
 plugins {
     id 'java'
-    // literal version: GString interpolation is not allowed in the plugins block
-    id 'net.fabricmc.fabric-loom-remap' version '1.7.4'
+    // literal version: GString interpolation is not allowed in the plugins block.
+    // Loom 1.14.5: oldest line whose plugin marker is published on the Fabric maven
+    // (pre-1.14 markers were portal-only and no longer resolve)
+    id 'net.fabricmc.fabric-loom-remap' version '1.14.5'
 }
 
 version = project.version
