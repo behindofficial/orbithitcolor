@@ -15,7 +15,8 @@ public final class KeybindUtil {
             return false;
         }
 
-        long window = Minecraft.getInstance().getWindow().handle();
+        // Window.getWindow() is the GLFW handle accessor on 1.20.4 (handle() on newer versions)
+        long window = Minecraft.getInstance().getWindow().getWindow();
         if (window == 0) {
             return false;
         }
